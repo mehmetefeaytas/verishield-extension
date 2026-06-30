@@ -1,0 +1,21 @@
+{
+  "name": "verishield-dogrula",
+  "version": "0.1.0",
+  "description": "VeriShield Doğrula — istemci-öncelikli, açıklanabilir görsel/metin doğrulama tarayıcı eklentisi (MV3).",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "package": "node build.mjs --package",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import ./test/register.mjs --test test/phash.test.ts test/exif.test.ts test/score.test.ts",
+    "verify:privacy": "node test/privacy_audit.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "@types/node": "^22.20.0",
+    "esbuild": "^0.23.0",
+    "typescript": "^5.5.0"
+  }
+}

@@ -1,0 +1,62 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Copyright (c) 2026 Mehmet Efe Aytaş -->
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VeriShield — Gizlilik Bilgisi</title>
+    <style>
+      body { font: 15px/1.7 system-ui, sans-serif; max-width: 680px; margin: 32px auto; padding: 0 18px; color: #1a1a1a; }
+      h1 { color: #0f3d5c; }
+      .card { border: 1px solid #e0e0e0; border-radius: 10px; padding: 16px; margin: 16px 0; }
+      .ok { background: #e6f4ea; border-color: #b6e0c0; }
+      .opt { background: #fff8e1; border-color: #ffe082; }
+      ul { margin: 8px 0; }
+      a { color: #0f3d5c; }
+    </style>
+  </head>
+  <body>
+    <h1>VeriShield Doğrula — Gizlilik</h1>
+    <p>
+      VeriShield bir <b>doğrulama aracıdır</b>. Bir doğrulama aracı kendisi gizli izleme yaparsa
+      savaştığı şeye dönüşür. Bu yüzden ilkemiz nettir:
+    </p>
+
+    <div class="card ok">
+      <b>Cihazınızda kalan (varsayılan):</b>
+      <ul>
+        <li>Görselin algısal hash'i (pHash) — görselin kendisi <b>değil</b>.</li>
+        <li>EXIF üst verisi okuma (tarih/konum).</li>
+        <li>Metin sezgisel kontrolü.</li>
+        <li>Bilinen hash listesiyle karşılaştırma (yalnız <b>liste indirilir</b>, görsel gönderilmez).</li>
+      </ul>
+      Görseliniz bu kontroller için <b>hiçbir sunucuya gönderilmez</b>.
+    </div>
+
+    <div class="card opt">
+      <b>Yalnız siz açıp onaylarsanız (opsiyonel, varsayılan KAPALI):</b>
+      <ul>
+        <li>
+          Ayarlar'da bir “yapay zeka kontrol uç noktası” girerseniz ve her sorguda açıkça
+          onaylarsanız, görsel <b>yalnız o adımda</b> sizin belirlediğiniz sunucuya gider.
+        </li>
+        <li>Uç nokta boşsa bu adım hiç çalışmaz.</li>
+      </ul>
+    </div>
+
+    <p><b>Yapmadıklarımız:</b></p>
+    <ul>
+      <li>Sayfa içeriğinizi veya gezinmenizi okumayız. Otomatik/arka plan tarama yoktur.</li>
+      <li>Gizli ağ çağrısı, üçüncü-parti izleyici veya gizli telemetri yoktur.</li>
+      <li>İzinler asgaridir: bağlam menüsü, etkin sekme (yalnız tıkladığınızda), yerel depo.</li>
+    </ul>
+
+    <p>
+      Sonuç bir <b>“skor + gerekçe”</b>dir; <b>“SAHTE/GERÇEK” damgası değildir</b> ve kesin hüküm
+      vermez. Resmî kaynakları (AFAD ve ilgili kurumlar) esas alın.
+    </p>
+
+    <p>Ayrıntılar: <a href="PRIVACY.md" target="_blank">PRIVACY.md</a> · KVKK/GDPR uyumu.</p>
+  </body>
+</html>

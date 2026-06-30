@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-package/
+archive/
+*.log
+.DS_Store
+.telemetry_id

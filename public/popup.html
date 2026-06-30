@@ -1,0 +1,71 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Copyright (c) 2026 Mehmet Efe Aytaş -->
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VeriShield Doğrula</title>
+    <style>
+      body { font: 14px/1.5 system-ui, sans-serif; margin: 0; width: 360px; color: #1a1a1a; }
+      header { padding: 12px 14px; background: #0f3d5c; color: #fff; }
+      header h1 { font-size: 15px; margin: 0; }
+      header p { font-size: 11px; margin: 4px 0 0; opacity: 0.85; }
+      main { padding: 12px 14px; }
+      #empty { color: #555; }
+      .score-wrap { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+      #score-ring {
+        width: 64px; height: 64px; border: 6px solid #2e7d32; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+      }
+      #score-num { font-size: 24px; font-weight: 700; }
+      #score-band { font-weight: 600; }
+      #status { font-size: 12px; color: #666; margin: 4px 0; }
+      ul#reasons { list-style: none; padding: 0; margin: 8px 0; }
+      .reason { border: 1px solid #e0e0e0; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+      .reason strong { display: block; margin-top: 2px; }
+      .reason .detail { font-size: 13px; color: #333; margin-top: 2px; }
+      .loc { font-size: 10px; padding: 1px 6px; border-radius: 999px; float: right; color: #1a1a1a; }
+      #phash { font-family: monospace; font-size: 10px; color: #999; word-break: break-all; }
+      .disclaimer {
+        font-size: 11px; background: #fff8e1; border: 1px solid #ffe082;
+        padding: 8px 10px; border-radius: 8px; margin-top: 10px;
+      }
+      footer { padding: 8px 14px; border-top: 1px solid #eee; font-size: 11px; }
+      a { color: #0f3d5c; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>VeriShield Doğrula</h1>
+      <p>Temel kontroller cihazınızda. Görseliniz hiçbir sunucuya gönderilmez.</p>
+    </header>
+    <main>
+      <div id="empty">
+        Bir görsele ya da seçili metne sağ tıklayıp <b>“VeriShield ile doğrula”</b> seçeneğini
+        kullanın. Yalnız sizin seçtiğiniz içerik işlenir.
+      </div>
+      <section id="result" style="display: none">
+        <div class="score-wrap">
+          <div id="score-ring"><span id="score-num">–</span></div>
+          <div>
+            <div id="score-band"></div>
+            <div id="status"></div>
+          </div>
+        </div>
+        <ul id="reasons"></ul>
+        <div id="phash"></div>
+        <div class="disclaimer">
+          Bu yardımcı bir değerlendirmedir, kesin hüküm değildir. Skor “daha dikkatli inceleyin”
+          anlamına gelir; “sahte/gerçek” damgası değildir. Resmî kaynakları (AFAD, ilgili kurumlar)
+          esas alın.
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="#" id="open-options">Ayarlar</a> ·
+      <a href="privacy.html" target="_blank">Gizlilik</a>
+    </footer>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

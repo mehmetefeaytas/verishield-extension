@@ -1,0 +1,78 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Copyright (c) 2026 Mehmet Efe Aytaş -->
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VeriShield Ayarları</title>
+    <style>
+      body { font: 14px/1.6 system-ui, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; color: #1a1a1a; }
+      h1 { font-size: 18px; }
+      .field { margin-bottom: 16px; }
+      label { font-weight: 600; display: block; margin-bottom: 4px; }
+      input[type='text'], input[type='url'], input[type='number'], select { width: 100%; padding: 6px 8px; box-sizing: border-box; }
+      .hint { font-size: 12px; color: #666; margin-top: 4px; }
+      .warn { background: #fff8e1; border: 1px solid #ffe082; padding: 10px; border-radius: 8px; font-size: 13px; }
+      button { background: #0f3d5c; color: #fff; border: 0; padding: 8px 18px; border-radius: 6px; cursor: pointer; }
+      #msg { margin-left: 10px; color: #2e7d32; }
+      .row { display: flex; align-items: center; gap: 8px; }
+    </style>
+  </head>
+  <body>
+    <h1>VeriShield Ayarları</h1>
+
+    <div class="field warn">
+      <b>Gizlilik ilkesi:</b> Görsel hash (pHash), EXIF ve metin kontrolü <b>cihazınızda</b> yapılır.
+      Aşağıdaki yapay zeka kontrolünü <b>açıp onaylamadıkça</b> görseliniz hiçbir sunucuya gitmez.
+    </div>
+
+    <div class="field">
+      <label for="aiGenEndpoint">Yapay zeka üretimi kontrol uç noktası (HTTPS) — VARSAYILAN BOŞ (KAPALI)</label>
+      <input type="url" id="aiGenEndpoint" placeholder="https://… (boş bırakırsanız kontrol çalışmaz)" />
+      <div class="hint">
+        Boşken bu kontrol hiç çalışmaz. Bir adres girerseniz: görsel <b>yalnız o adımda</b> ve
+        <b>her seferinde açık onayınızla</b> bu uç noktaya gönderilir. Başka hiçbir veri gitmez.
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="archiveUrl">Arşiv (bilinen hash listesi) kaynağı</label>
+      <input type="url" id="archiveUrl" />
+      <div class="hint" id="cdn-hint"></div>
+      <div class="hint">Bu kaynaktan yalnız <b>statik hash listesi</b> indirilir; görseliniz buraya gönderilmez.</div>
+    </div>
+
+    <div class="field">
+      <label for="threshold">pHash eşleşme eşiği (0–64, düşük = daha katı)</label>
+      <input type="number" id="threshold" min="0" max="64" />
+    </div>
+
+    <div class="field row">
+      <input type="checkbox" id="textHeuristic" />
+      <label for="textHeuristic" style="margin: 0">Metin sezgisel kontrolü (cihazda)</label>
+    </div>
+
+    <div class="field row">
+      <input type="checkbox" id="telemetry" />
+      <label for="telemetry" style="margin: 0">Anonim telemetri (varsayılan KAPALI)</label>
+    </div>
+    <div class="hint">
+      Açıkken yalnız anonim sürüm/hata/özellik sayacı gönderilir. <b>Asla</b> içerik, görsel, metin,
+      URL, gezinme veya pHash gönderilmez.
+    </div>
+
+    <div class="field">
+      <label for="lang">Dil</label>
+      <select id="lang">
+        <option value="tr">Türkçe</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <button id="save">Kaydet</button>
+    <span id="msg"></span>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
